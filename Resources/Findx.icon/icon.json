@@ -1,0 +1,47 @@
+{
+  "groups": [
+    {
+      "name": "Tinos Regular",
+      "layers": [
+        {
+          "name": "F",
+          "image-name": "F.svg",
+          "glass": false,
+          "fill": {
+            "solid": "srgb:0,0.764705882,1,1"
+          }
+        },
+        {
+          "name": "x",
+          "image-name": "x.svg",
+          "glass": false
+        }
+      ],
+      "specular": false,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:1,1,1,1"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:1,1,1,1"
+      }
+    }
+  ]
+}

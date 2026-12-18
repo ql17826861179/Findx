@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="Findx Terminology">
+    <suite name="Standard Suite" code="****" description="Common classes and commands for all applications.">
+        <class name="application" code="capp" description="Findx application.">
+            <cocoa class="NSApplication"/>
+            <property name="name" code="pnam" type="text" access="r" description="The name of the application."/>
+            <property name="frontmost" code="pisf" type="boolean" access="r" description="Is this the active application?"/>
+            <property name="version" code="vers" type="text" access="r" description="The version number of the application."/>
+            <property name="current folder" code="Fxfd" type="text" access="r" description="The current folder path of the active pane.">
+                <cocoa key="currentFolder"/>
+            </property>
+            <property name="selected paths" code="Fxsl" access="r" description="The selected file paths in the active pane.">
+                <type type="text" list="yes"/>
+                <cocoa key="selectedPaths"/>
+            </property>
+            <property name="stash items" code="Fxst" access="r" description="The paths currently held in the Findx shelf.">
+                <type type="text" list="yes"/>
+                <cocoa key="stashItems"/>
+            </property>
+            <property name="workspace name" code="Fxwn" type="text" access="r" description="The name of the active workspace.">
+                <cocoa key="workspaceName"/>
+            </property>
+        </class>
+    </suite>
+    <suite name="Findx Suite" code="Fxdx" description="Findx multi-pane file manager commands.">
+        <command name="open location" code="FxdxOpLc" description="Open a local folder path or remote location in Findx.">
+            <cocoa class="OpenLocationScriptCommand"/>
+            <direct-parameter type="text" description="The local folder path or remote URI to open."/>
+            <parameter name="new tab" code="Nwtb" type="boolean" optional="yes" description="Open in a new tab instead of replacing the current tab.">
+                <cocoa key="newTab"/>
+            </parameter>
+        </command>
+        <command name="add to stash" code="FxdxAdSt" description="Add local file paths to the Findx shelf.">
+            <cocoa class="AddToStashScriptCommand"/>
+            <direct-parameter description="List of POSIX file paths to add.">
+                <type type="text" list="yes"/>
+            </direct-parameter>
+        </command>
+        <command name="compare hashes" code="FxdxCmHs" description="Open the hash calculator for the given file paths.">
+            <cocoa class="CompareHashesScriptCommand"/>
+            <direct-parameter description="List of POSIX file paths to hash.">
+                <type type="text" list="yes"/>
+            </direct-parameter>
+        </command>
+        <command name="toggle floating shelf" code="FxdxTgSf" description="Toggle the floating Findx shelf window.">
+            <cocoa class="ToggleShelfScriptCommand"/>
+        </command>
+        <command name="search spotlight" code="FxdxSrSp" description="Open the Spotlight search panel with a query.">
+            <cocoa class="SearchSpotlightScriptCommand"/>
+            <direct-parameter type="text" optional="yes" description="Optional name or query text."/>
+        </command>
+        <command name="refresh panes" code="FxdxRfPn" description="Reload all panes in the active workspace.">
+            <cocoa class="RefreshPanesScriptCommand"/>
+        </command>
+    </suite>
+</dictionary>
